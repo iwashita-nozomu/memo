@@ -12,7 +12,6 @@ else
 fi
 rustup_home="${RUSTUP_HOME:-$HOME/.rustup}"
 cargo_home="${CARGO_HOME:-$HOME/.cargo}"
-rustup_toolchain="${RUSTUP_TOOLCHAIN:-stable-x86_64-unknown-linux-gnu}"
 
 if ! command -v cargo >/dev/null 2>&1; then
     printf 'skip - cargo is unavailable; Rust tests will run during bootstrap\n'
@@ -41,7 +40,6 @@ output="$(
     MEMO_ENVIRONMENT=test \
     RUSTUP_HOME="$rustup_home" \
     CARGO_HOME="$cargo_home" \
-    RUSTUP_TOOLCHAIN="$rustup_toolchain" \
     cargo run --quiet --manifest-path "$manifest" -- --tag todo 'test memo'
 )"
 entry="$(printf '%s\n' "$output" | tail -n 1)"
@@ -66,7 +64,6 @@ second_output="$(
     MEMO_ENVIRONMENT=test \
     RUSTUP_HOME="$rustup_home" \
     CARGO_HOME="$cargo_home" \
-    RUSTUP_TOOLCHAIN="$rustup_toolchain" \
     cargo run --quiet --manifest-path "$manifest" -- --tag reference 'second memo'
 )"
 second_entry="$(printf '%s\n' "$second_output" | tail -n 1)"
@@ -97,7 +94,6 @@ custom_output="$(
     MEMO_AUTO_SYNC=0 \
     RUSTUP_HOME="$rustup_home" \
     CARGO_HOME="$cargo_home" \
-    RUSTUP_TOOLCHAIN="$rustup_toolchain" \
     cargo run --quiet --manifest-path "$manifest" -- 'custom metadata'
 )"
 custom_entry="${custom_output#saved: }"
